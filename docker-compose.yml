@@ -1,0 +1,13 @@
+services:
+  raglab:
+    build: .
+    container_name: raglab
+    ports:
+      - "8501:8501"
+    env_file: .env
+    volumes:
+      - ./data:/app/data            # Qdrant index, models cache, test sets
+      - ./sample_docs:/app/sample_docs
+      - ./raglab:/app/raglab        # live code reload during development
+      - ./app.py:/app/app.py
+    restart: unless-stopped
